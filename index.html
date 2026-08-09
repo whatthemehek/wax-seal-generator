@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17100e" />
+    <title>Impress — Wax Seal Studio</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="panel" aria-label="Wax seal controls">
+        <a class="wordmark" href="#"><span>IM</span>PRESS</a>
+        <p class="eyebrow">Wax seal atelier</p>
+        <h1>Make an impression.</h1>
+        <p class="intro">Turn black-and-white SVG or PNG artwork into a tactile wax seal, shaped by a small digital pour.</p>
+
+        <section class="control-group">
+          <div class="label-row"><span>Wax colour</span><output id="color-value">#7E1736</output></div>
+          <div class="color-palette" id="color-palette" aria-label="Wax colour presets"></div>
+        </section>
+
+        <section class="control-group">
+          <div class="label-row"><label for="logo-file">Stamp artwork</label><span>SVG or PNG · black relief</span></div>
+          <label class="upload" id="upload-zone" for="logo-file"><input id="logo-file" type="file" accept="image/svg+xml,.svg,image/png,.png" /><span class="upload-icon">↥</span><span><strong>Choose artwork</strong><small>SVG or black-and-white PNG</small></span></label>
+          <div class="artwork-preview"><span>Current artwork</span><div id="svg-preview" aria-label="Current SVG artwork"></div></div>
+        </section>
+
+        <section class="control-group sliders">
+          <label>Diameter <output id="diameter-out">42 mm</output><input id="diameter" type="range" min="28" max="62" value="42" /></label>
+          <label>Edge ratio <output id="edge-ratio-out">1.34×</output><input id="edge-ratio" type="range" min="1.18" max="1.50" step="0.01" value="1.34" /></label>
+          <label>Impression <output id="depth-out">1.1 mm</output><input id="depth" type="range" min="0.4" max="2" step="0.1" value="1.1" /></label>
+          <label>Pour character <output id="irregularity-out">36%</output><input id="irregularity" type="range" min="0" max="100" value="36" /></label>
+          <label>Wax polish <output id="gloss-out">72%</output><input id="gloss" type="range" min="0" max="100" value="72" /></label>
+        </section>
+
+        <div class="actions"><button id="regenerate" class="primary">Regenerate pour</button><button id="randomize" class="quiet">New character</button></div>
+        <p id="status" class="status" role="status">Ready to impress.</p>
+      </aside>
+
+      <section class="studio">
+        <header><div><p class="eyebrow">Material study 01</p><h2 id="stage-name">Final seal</h2></div><button id="reset-camera" class="icon-button" title="Reset camera" aria-label="Reset camera">⌖</button></header>
+        <div class="canvas-wrap"><canvas id="render-canvas" aria-label="Interactive three-dimensional wax seal preview"></canvas><div class="hint">Drag to turn · Scroll to zoom</div></div>
+        <footer><nav class="stages" aria-label="Generation stages"><button data-stage="drops">01 <span>Drops</span></button><button data-stage="spread">02 <span>Spread</span></button><button data-stage="settle">03 <span>Settle</span></button><button data-stage="impress">04 <span>Impress</span></button><button data-stage="final" class="active">05 <span>Final</span></button></nav><div class="exports"><button id="export-png" title="Export a transparent 4096 × 4096 overhead render">4K PNG</button><button id="export-glb" class="primary" title="Export the wax seal as a 3D GLB model">Export GLB</button></div></footer>
+      </section>
+    </main>
+    <dialog class="custom-color-dialog" id="custom-color-dialog" aria-labelledby="custom-color-title">
+      <form id="custom-color-form">
+        <div class="dialog-heading"><div><p class="eyebrow">Custom finish</p><h3 id="custom-color-title">Mix a wax colour</h3></div><button type="button" class="dialog-close" id="custom-color-close" aria-label="Close">×</button></div>
+        <div class="custom-color-choice"><label for="custom-rgb">RGB colour<input id="custom-rgb" type="color" value="#7e1736" /></label><div class="custom-color-preview" id="custom-color-preview" aria-hidden="true"></div></div>
+        <div class="dialog-sliders sliders">
+          <label>Metallicness <output id="custom-metallic-out">0%</output><input id="custom-metallic" type="range" min="0" max="100" value="0" /></label>
+          <label>Shimmer <output id="custom-shimmer-out">12%</output><input id="custom-shimmer" type="range" min="0" max="100" value="12" /></label>
+        </div>
+        <div class="dialog-actions"><button type="button" class="quiet" id="custom-color-cancel">Cancel</button><button type="submit" class="primary">Add colour</button></div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
